@@ -1,6 +1,6 @@
-def day1_part1():
+def part2():
     nums = []
-    with open("puzzle1.txt") as puzzle:
+    with open("input.txt") as puzzle:
         for line in puzzle:
             nums.append(int(line))
     freq = {}
@@ -9,12 +9,9 @@ def day1_part1():
             freq[num] += 1
         else:
             freq[num] = 1
-
-    nums_sorted = sorted(freq, key=freq.get, reverse=True)
+    nums_sorted = sorted(freq, key=freq.get)
     for num in nums_sorted:
         print(num, ":", freq[num])
     print(nums_sorted[:3])
     return (nums_sorted[0] * nums_sorted[1] * nums_sorted[2])
-
-
-print(day1_part1())
+print(part2())
